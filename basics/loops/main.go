@@ -14,6 +14,7 @@ func main() {
 	rangeMap()
 	rangeChannel()
 	rangeString()
+	switchExamples()
 }
 
 func basicLoops() {
@@ -115,9 +116,10 @@ func rangeMap() {
 
 	for key, val := range userMap {
 		fmt.Println("key:", key, "val:", val)
-		if val == "anup" {
+		switch val {
+		case "anup":
 			fmt.Println("Name found!")
-		} else if val == "28" {
+		case "28":
 			fmt.Println("Age found!")
 		}
 	}
@@ -146,5 +148,31 @@ func rangeString() {
 
 	for i, char := range name {
 		fmt.Printf("Char at byte index %d is %c (Unicode: %U)\n", i, char, char)
+	}
+}
+
+func switchExamples() {
+	fmt.Println("\n=== 11. Switch case examples ===")
+
+	// Tagged switch with multiple values per case and default
+	day := "Saturday"
+	switch day {
+	case "Saturday", "Sunday":
+		fmt.Println(day, "is a weekend")
+	case "Monday":
+		fmt.Println("Start of the work week")
+	default:
+		fmt.Println(day, "is a weekday")
+	}
+
+	// Tagless switch (cleaner alternative to long if / else if chains)
+	score := 85
+	switch {
+	case score >= 90:
+		fmt.Println("Grade: A")
+	case score >= 75:
+		fmt.Println("Grade: B")
+	default:
+		fmt.Println("Grade: C")
 	}
 }
