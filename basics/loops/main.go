@@ -2,42 +2,111 @@ package main
 
 import "fmt"
 
-func main() {
-	fmt.Println("For loop in Go : ")
+type Person struct {
+	Name    string
+	Age     int
+	Address string
+}
 
-	for i := 0; i < 10; i++ {
-		fmt.Println("i = ", i)
+func main() {
+	basicLoops()
+	rangeSliceAndStructs()
+	rangeMap()
+	rangeChannel()
+	rangeString()
+}
+
+func basicLoops() {
+	fmt.Println("=== 1. Classic C-style for loop ===")
+	for i := 0; i < 5; i++ {
+		fmt.Println("i =", i)
 	}
 
-	fmt.Println("Second Way : ")
-
+	fmt.Println("\n=== 2. While-style for loop ===")
 	i := 0
 	for i < 5 {
-		fmt.Println(i)
+		fmt.Println("i =", i)
 		i++
 	}
 
-	fmt.Println("Third Way : ")
-
-	// // Infinite loop
-	// j := 0
-	// for {
-	// 	fmt.Println("Printing Infinite Loop j : ", j)
-	// 	j++
-	// }
-
-	// Looping over array
-	nums := []int{0, 1, 2, 3, 4, 5}
-
-	for key, val := range nums {
-		fmt.Println("Key - ", key, "Value - ", val*2)
+	fmt.Println("\n=== 3. Infinite loop with continue & break ===")
+	j := 0
+	for {
+		j++
+		if j == 2 {
+			continue // skip 2
+		}
+		if j > 4 {
+			break // exit loop
+		}
+		fmt.Println("j =", j)
 	}
 
+	fmt.Println("\n=== 4. Range over integer (Go 1.22+) ===")
+	for n := range 5 {
+		fmt.Println("n =", n)
+	}
+
+	fmt.Println("\n=== 5. Labeled break for nested loops ===")
+outer:
+	for x := range 3 {
+		for y := range 3 {
+			if x == 1 && y == 1 {
+				fmt.Println("Breaking out of outer loop at x=1, y=1")
+				break outer
+			}
+			fmt.Printf("x=%d, y=%d\n", x, y)
+		}
+	}
+}
+
+func rangeSliceAndStructs() {
+	fmt.Println("\n=== 6. Range over a slice ===")
+	nums := []int{10, 20, 30}
+
+	// Index and value
+	for idx, val := range nums {
+		fmt.Println("Index -", idx, "Value*2 -", val*2)
+	}
+
+	// Value only
 	for _, val := range nums {
-		fmt.Println("Value - ", val)
+		fmt.Println("Value -", val)
 	}
 
-	// looping over map
+	// Index only
+	for idx := range nums {
+		fmt.Println("Index -", idx)
+	}
+
+	fmt.Println("\n=== 7. Range over a slice of structs ===")
+	testPerson := Person{
+		Name:    "Prajakta",
+		Age:     28,
+		Address: "Japan",
+	}
+	fmt.Printf("Name: %s\nAge: %d\nAddress: %s\n", testPerson.Name, testPerson.Age, testPerson.Address)
+
+	persons := []Person{
+		{Name: "Anup", Age: 28, Address: "Japan"},
+		{Name: "Arun", Age: 61, Address: "India"},
+		{Name: "Akshay", Age: 31, Address: "India"},
+	}
+	persons = append(persons, testPerson)
+
+	// Note: `person` is a copy of each element; mutating `person.Age` here would not modify `persons`.
+	// To mutate elements in place, index into the slice: `persons[i].Age++`.
+	for _, person := range persons {
+		if person.Age >= 60 {
+			fmt.Println("Person", person.Name, "is a Senior Citizen")
+		} else {
+			fmt.Println("Person", person.Name, "is Adult")
+		}
+	}
+}
+
+func rangeMap() {
+	fmt.Println("\n=== 8. Range over a map (iteration order is randomized) ===")
 	userMap := map[string]string{
 		"name": "anup",
 		"city": "pune",
@@ -45,36 +114,37 @@ func main() {
 	}
 
 	for key, val := range userMap {
-		fmt.Println("key : ", key, "val : ", val)
-		if userMap[key] == "anup" {
-			fmt.Println("name Found!!!")
+		fmt.Println("key:", key, "val:", val)
+		if val == "anup" {
+			fmt.Println("Name found!")
 		} else if val == "28" {
-			fmt.Println("Age found")
+			fmt.Println("Age found!")
 		}
-
 	}
+}
 
-	// loop over channel
-	fmt.Println("LOOP OVER CHANNEL!!!")
+func rangeChannel() {
+	fmt.Println("\n=== 9. Range over a channel ===")
 	ch := make(chan int)
 
 	go func() {
-		for i := 0; i < 3; i++ {
+		for i := range 3 {
 			ch <- i
 		}
-		close(ch)
+		close(ch) // Required so the range loop below knows when to stop
 	}()
 
 	for v := range ch {
 		fmt.Println(v)
 	}
+}
 
-	// loop over string
-
-	name := "Anup"
+func rangeString() {
+	fmt.Println("\n=== 10. Range over a string (byte index + Unicode rune) ===")
+	// Multi-byte characters (like "👋" or "é") take multiple bytes, so `i` jumps by >1.
+	name := "Anup 👋!"
 
 	for i, char := range name {
-		// fmt.Println("index - ", i, "character - ", char)
-		fmt.Printf("Char at index %d is %c \n", i, char)
+		fmt.Printf("Char at byte index %d is %c (Unicode: %U)\n", i, char, char)
 	}
 }
