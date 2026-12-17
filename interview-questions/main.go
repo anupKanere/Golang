@@ -180,4 +180,7 @@ func main() {
 	op := majorityElementOptimised([]int{3, 2, 3})
 	fmt.Println(op)
 
+	fmt.Println("Leetcode Question no 75: Sort Colors")
+	fmt.Println(sortColors([]int{2, 0, 2, 1, 1, 0}))
+
 }
