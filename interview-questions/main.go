@@ -177,5 +177,7 @@ func main() {
 
 	fmt.Println("Leetcode Question no 50: Pow(x,n)")
 	fmt.Println(myPow(2.1, 3))
+	op := majorityElementOptimised([]int{3, 2, 3})
+	fmt.Println(op)
 
 }
