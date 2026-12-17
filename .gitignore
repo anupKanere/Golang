@@ -20,3 +20,7 @@
 # IDEs
 .vscode/
 .idea/
+
+# Node / Website build artifacts
+node_modules/
+interview-preparation/website/dist/

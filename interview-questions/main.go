@@ -175,4 +175,7 @@ func main() {
 	fmt.Println("Leetcode Question no 1200: Min Absolute Difference")
 	fmt.Println(res1200)
 
+	fmt.Println("Leetcode Question no 50: Pow(x,n)")
+	fmt.Println(myPow(2.1, 3))
+
 }
