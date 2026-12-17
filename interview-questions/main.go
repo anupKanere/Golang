@@ -183,4 +183,6 @@ func main() {
 	fmt.Println("Leetcode Question no 75: Sort Colors")
 	fmt.Println(sortColors([]int{2, 0, 2, 1, 1, 0}))
 
+	fmt.Println("Leetcode Question no 75: Sort Colors")
+	fmt.Println(maxArea([]int{1, 8, 6, 2, 5, 4, 8, 3, 7}))
 }
