@@ -185,4 +185,8 @@ func main() {
 
 	fmt.Println("Leetcode Question no 75: Sort Colors")
 	fmt.Println(maxArea([]int{1, 8, 6, 2, 5, 4, 8, 3, 7}))
+	
+	fmt.Println("Leetcode Question no 15: Three Sum ")
+	fmt.Println(threeSum([]int{-1,0,1,2,-1,-4}))
+
 }
