@@ -1,12 +1,23 @@
 import type { Category, Priority, Topic } from '../types/notes';
 
-// Dynamically import all numbered Markdown notes from interview-preparation/
+// Dynamically import all numbered Markdown notes from interview-preparation/ and website/notes/
 // Works in both `vite dev` and `vite build` without duplicating files.
-const markdownModules = import.meta.glob('../../../[0-9][0-9]-*.md', {
+const rootMarkdownModules = import.meta.glob('../../../[0-9][0-9]-*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
+
+const websiteMarkdownModules = import.meta.glob('../../notes/[0-9][0-9]-*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const markdownModules: Record<string, string> = {
+  ...rootMarkdownModules,
+  ...websiteMarkdownModules,
+};
 
 export function slugify(text: string): string {
   return text

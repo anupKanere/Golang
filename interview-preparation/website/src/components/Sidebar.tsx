@@ -43,7 +43,7 @@ export function Sidebar({
               Go & Backend Prep
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              10 Modules · {totalTopics} Topics
+              {categories.length} Modules · {totalTopics} Topics
             </p>
           </div>
         </div>
