@@ -196,4 +196,8 @@ func main() {
 	fmt.Println("Leetcode Question no 74: Search a 2D matrix")
 	fmt.Println(searchMatrix([][]int{{1, 3, 5, 7}, {10, 11, 16, 20}, {23, 30, 34, 60}}, 3))
 
+	fmt.Println("Leetcode Question no 73.Set Matrix Zeros")
+	setMatrixZeros([][]int{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}})
+	setMatrixZeros([][]int{{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}})
+
 }
