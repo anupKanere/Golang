@@ -199,5 +199,10 @@ func main() {
 	fmt.Println("Leetcode Question no 73.Set Matrix Zeros")
 	setMatrixZeros([][]int{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}})
 	setMatrixZeros([][]int{{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}})
+	
+	fmt.Println("Leetcode Question no 1910.Remove ALl Occurances of a Substring")
+	s := "daabcbaabcbc"
+	part := "abc"
+	fmt.Println(removeOccurrences(s, part))
 
 }
