@@ -209,4 +209,8 @@ func main() {
 	intervals := [][]int{{1, 3}, {2, 6}, {8, 10}, {15, 18}}
 	fmt.Println(merge(intervals))
 
+	fmt.Println("Leetcode Question no 31.Next Permutation")
+	numss := []int{1, 2, 3}
+	nextPermutation(numss)
+
 }
