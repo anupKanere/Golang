@@ -217,4 +217,9 @@ func main() {
 	chars := []byte{'a', 'a', 'b', 'b', 'c', 'c', 'c'}
 	fmt.Println(compress(chars))
 
+	fmt.Println("Leetcode Question no 567.Permutation in string")
+	s1 := "adc"
+	s2 := "dcda"
+	fmt.Println(checkInclusion(s1, s2))
+
 }
