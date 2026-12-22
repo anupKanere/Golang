@@ -222,4 +222,8 @@ func main() {
 	s2 := "dcda"
 	fmt.Println(checkInclusion(s1, s2))
 
+	fmt.Println("Leetcode Question no 14.LongestCommonPrefix")
+	strs := []string{"flower", "flow", "flight"}
+	fmt.Println(longestCommonPrefix(strs))
+
 }
