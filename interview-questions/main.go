@@ -213,4 +213,8 @@ func main() {
 	numss := []int{1, 2, 3}
 	nextPermutation(numss)
 
+	fmt.Println("Leetcode Question no 443.String Compression")
+	chars := []byte{'a', 'a', 'b', 'b', 'c', 'c', 'c'}
+	fmt.Println(compress(chars))
+
 }
