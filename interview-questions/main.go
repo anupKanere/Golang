@@ -226,4 +226,9 @@ func main() {
 	strs := []string{"flower", "flow", "flight"}
 	fmt.Println(longestCommonPrefix(strs))
 
+	fmt.Println("Leetcode Question no 76. Minimum Window Substring")
+	st := "ADOBECODEBANC"
+	t := "ABC"
+	fmt.Println(minWindow(st, t))
+
 }
