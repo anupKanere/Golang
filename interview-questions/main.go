@@ -240,4 +240,8 @@ func main() {
 	// matrix := [][]int{{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}}
 	fmt.Println(spiralOrder(matrix))
 
+	fmt.Println("Leetcode question no 287. Find the Duplicate Number")
+	numsss := []int{1, 3, 4, 2, 2}
+	fmt.Println(findDuplicate(numsss))
+
 }
