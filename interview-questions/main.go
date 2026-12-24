@@ -231,4 +231,13 @@ func main() {
 	t := "ABC"
 	fmt.Println(minWindow(st, t))
 
+	fmt.Println("Leetcode Question no 1392. Longest Happy Prefix")
+	sss := "level"
+	fmt.Println(longestPrefix(sss))
+
+	fmt.Println("Leetcode question no 54.Spiral Matrix")
+	matrix := [][]int{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
+	// matrix := [][]int{{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}}
+	fmt.Println(spiralOrder(matrix))
+
 }
