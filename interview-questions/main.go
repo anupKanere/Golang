@@ -244,4 +244,9 @@ func main() {
 	numsss := []int{1, 3, 4, 2, 2}
 	fmt.Println(findDuplicate(numsss))
 
+	fmt.Println("Leetcode question no 240. Search a 2D Matrix II")
+	matrix2 := [][]int{{1, 4, 7, 11, 15}, {2, 5, 8, 12, 19}, {3, 6, 9, 16, 22}, {10, 13, 14, 17, 24}, {18, 21, 23, 26, 30}}
+	target2 := 5
+	fmt.Println(searchMatrix2(matrix2, target2))
+
 }
