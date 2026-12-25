@@ -249,4 +249,9 @@ func main() {
 	target2 := 5
 	fmt.Println(searchMatrix2(matrix2, target2))
 
+	fmt.Println("Leetcode question no 239. Sliding Window Maximum")
+	numbers := []int{1, 3, -1, -3, 5, 3, 6, 7}
+	e := 3
+	fmt.Println(maxSlidingWindow(numbers, e))
+
 }
