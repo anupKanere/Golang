@@ -7,11 +7,9 @@ Leetcode question no 84. Largest Rectangle in Histogram
 func largestRectangleArea(heights []int) int {
 
 	n := len(heights)
-
 	rightSmaller := make([]int, n)
 	leftSmaller := make([]int, n)
 	stack := make([]int, 0)
-
 	res := 0
 
 	// calculate right smaller
