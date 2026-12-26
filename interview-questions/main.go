@@ -254,4 +254,7 @@ func main() {
 	e := 3
 	fmt.Println(maxSlidingWindow(numbers, e))
 
+	fmt.Println("Leetcode question no 84. Largest Rectangle in Histogram")
+	heights := []int{2, 1, 5, 6, 2, 3}
+	fmt.Println(largestRectangleArea(heights))
 }
